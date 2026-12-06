@@ -7,6 +7,13 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json());
 
+app.use((req, res, next) => {
+  res.on('finish', () => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl} -> ${res.statusCode}`);
+  });
+  next();
+});
+
 app.get('/', (req, res) => {
   res.status(200).send(`<!DOCTYPE html>
 <html lang="en">

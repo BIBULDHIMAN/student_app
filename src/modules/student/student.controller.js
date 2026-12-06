@@ -3,6 +3,7 @@ import * as studentService from './student.service.js';
 export const getStudents = (req, res, next) => {
   try {
     const students = studentService.getAllStudents();
+    console.log(students)
     res.status(200).json({ success: true, data: students });
   } catch (err) {
     next(err);
